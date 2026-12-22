@@ -376,10 +376,11 @@ def test_a_decision_on_her_comment_is_told_to_her_in_the_next_message_once(monke
     turn.run_turn("samantha", "second", model=LOCAL, open_note=NOTE, edits=True, session_id=first.session_id)  # 12:00
     turn.run_turn("samantha", "third", model=LOCAL, open_note=NOTE, edits=True, session_id=first.session_id)  # 14:00
 
-    assert "decided" not in seen[0]["messages"][-1]["content"]  # nothing to tell on the first message
+    assert "the user decided on your comments" not in seen[0]["messages"][-1]["content"]  # nothing to tell on the first message
     second = seen[1]["messages"][-1]["content"]
+    assert "the user decided on your comments" in second
     assert "On “three times”: declined, the user wrote: No, it is four." in second
-    assert "decided" not in seen[2]["messages"][-1]["content"]  # told once
+    assert "the user decided on your comments" not in seen[2]["messages"][-1]["content"]  # told once
 
 
 TWICE = OpenNote("Garden plan.md", "# Garden\n\n## Beds\n\nWater every morning.\n\n## Schedule\n\nWater every morning.\n")

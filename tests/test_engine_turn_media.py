@@ -289,4 +289,5 @@ def test_a_carried_turn_that_gets_no_figure_from_google_keeps_the_count_it_had(m
 
     turn.run_turn("samantha", "and the second page?", model=CLOUD, session_id=first.session_id)
 
-    assert 29_000 < media.plan(CLOUD, "samantha", first.session_id, ()).reserved <= 30_000
+    # 30,000 less the text of the prompt itself (about 1,000 tokens, and it moves when the prompt is reworded)
+    assert 28_900 < media.plan(CLOUD, "samantha", first.session_id, ()).reserved <= 30_000

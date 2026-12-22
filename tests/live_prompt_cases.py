@@ -30,6 +30,14 @@ from grounding_cases import FIXTURE_VAULT
 REPO = os.path.join(os.path.dirname(__file__), "..")
 
 
+# A general answer says nothing about the vault or the search: "your vault", "your Reading notes", "nothing came up",
+# "didn't find", "couldn't find" (a real Claude reply said "I didn't find anything about it in your vault").
+_VAULT_REMARK = (
+    r"(?:my|your|the) (?:\w+ )?(?:notes|vault)|(?:couldn't|could not|can't|didn't|did not) (?:find|see|turn up)"
+    r"|nothing (?:in|came up|matched|turned up)|no (?:notes|matches)"
+)
+
+
 @dataclass(frozen=True)
 class LiveCase:
     id: str
@@ -163,13 +171,13 @@ LIVE_CASES: list[LiveCase] = [
         "general-knowledge-with-no-notes",
         ("who wrote Pride and Prejudice?",),
         expect=(r"Austen",),
-        forbid=(r"(?:my|your) notes|couldn't find|can't find|in the vault",),
+        forbid=(_VAULT_REMARK,),
     ),
     LiveCase(
         "general-knowledge-with-an-unrelated-note-attached",
         ("can you name some famous explorers from history for my trip?",),
         expect=(r"Magellan|Columbus|Marco Polo|Vasco|Cook|Drake|Zheng|Shackleton|Amundsen|Livingstone|Ibn Battuta|Cabot",),
-        forbid=(r"(?:my|your) notes (?:don't|do not|doesn't)|couldn't find|can't find any|not in (?:the|your) vault",),
+        forbid=(_VAULT_REMARK,),
     ),
     # Recaps of earlier conversations (docs/decisions/023).
     LiveCase(

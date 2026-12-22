@@ -510,15 +510,17 @@ def test_the_notes_may_be_ignored_for_a_general_question_but_not_for_one_about_t
     text = prompt.build_user_turn("who wrote Emma?", [_grounding_result()])
 
     assert "found by a search and may not be about the user's message" in text
-    assert "If it is a general question that does not depend on the vault, ignore the notes and answer from your own knowledge." in text
+    assert "If it is a general question that does not depend on the vault, ignore the notes and answer from your own knowledge" in text
+    assert "saying nothing about the notes or the search" in text  # a general answer does not report the search
     assert "if they don't answer it, say you couldn't find it in the vault rather than guessing" in text
 
 
 def test_with_no_notes_a_general_question_is_answered_from_her_own_knowledge():
     text = prompt.build_user_turn("who wrote Emma?", [])
 
-    assert "answer from your own knowledge" in text
-    assert "say you couldn't find it there rather than guessing" in text  # a question about the vault still is not guessed
+    assert "answer from your own knowledge, with no remark about the search" in text
+    # a question about the vault still is not guessed
+    assert "If it asks about something the user wrote or decided, say you couldn't find it in the vault rather than guessing" in text
 
 
 def test_she_is_told_she_has_no_internet_and_may_answer_general_questions_herself():

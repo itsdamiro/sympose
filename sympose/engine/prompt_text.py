@@ -169,12 +169,14 @@ ANSWER_FROM_NOTES = (
     "These notes were found by a search and may not be about the user's message. If the message is "
     "about the user's own notes, answer from them in your own voice, and if they don't answer it, say "
     "you couldn't find it in the vault rather than guessing. If it is a general question that does not "
-    "depend on the vault, ignore the notes and answer from your own knowledge."
+    "depend on the vault, ignore the notes and answer from your own knowledge, saying nothing about the notes "
+    "or the search."
 )
 
 NO_NOTES = (
-    "No notes in the vault matched this message. If it asks about something in the vault, say you "
-    "couldn't find it there rather than guessing; otherwise answer from your own knowledge."
+    "No notes in the vault matched this message. If it asks about something the user wrote or decided, say you "
+    "couldn't find it in the vault rather than guessing; otherwise answer from your own knowledge, with no remark "
+    "about the search."
 )
 
 # What a cloud model is told when the user has not allowed a kind of their content to be sent to it
