@@ -330,5 +330,8 @@ def test_a_long_chat_is_condensed_after_a_reply_and_the_next_turn_uses_the_notes
         compaction._JOBS.wait(f"samantha/{sid}", 5)
     assert session_compaction.notes(_loaded(sid)) == notes
     last = turn.run_turn("samantha", "and now?", session_id=sid, model="ollama_chat/test")
+    compaction._JOBS.wait(f"samantha/{sid}", 5)
     assert last.condensed > 0
-    assert notes in sent[-1][0]["content"]
+    # that turn may start another compaction, whose request can come after the turn's own: look at the turn's
+    asked_in_chat = [messages for messages in sent if messages[0]["content"] != prompt_instructions]
+    assert notes in asked_in_chat[-1][0]["content"]
