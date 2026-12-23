@@ -57,3 +57,16 @@ The strict mode used for the library (ADR 019) is unchanged.
 ## Not built yet
 
 Making her answer first and ask second (her soul). **A gentler treatment of an ordinary word that is a note's whole title, which still grounds it however long the message: built as ADR 030, "A one-word name against a longer message" (#6).** Idioms read literally stay open, unhelped by that fix.
+
+## Amendment (2026-12-23): a general answer does not report the search
+
+A general answer often ended with a remark about the vault ("Nothing in your vault came up for this"), seen most on Claude (ADR 095). The two lines she is given were reworded:
+
+- With no notes (`NO_NOTES`): "If it asks about something the user wrote or decided, say you couldn't find it in the vault rather than guessing; otherwise answer from your own knowledge, with no remark about the search."
+- With notes (`ANSWER_FROM_NOTES`): the general-question sentence now ends "saying nothing about the notes or the search".
+
+**Measured on `gemma2:9b`:** a question about a vault topic that is not there was said to be not in the vault 16 of 16 times (9 of 16 before), a recap was used 12 of 12, the source was named 12 of 12, and all the live prompt cases passed 88 of 102 (87 before). Claude's figures are in ADR 095. In `ask` mode neither line is sent, so nothing changed there.
+
+**A personal fact nobody wrote down** ("when is my dentist appointment?") is not plainly "something the user wrote or decided", so such questions were measured apart. `gemma2:9b` invented nothing in 21 of 21 full replies (seven questions, three runs each), and `gemma4:e4b` nothing in 18 of 18 (six questions; only the first 260 characters of each reply were kept). The condition was therefore not widened. Known limit: on these questions `gemma2:9b` says it does not know, not that the vault was searched, and sometimes asks whether there is a note about it.
+
+**Rejected:** "say nothing about the vault, the search or the notes", which also silenced the honest answer to a vault question (3 of 16); and two longer wordings that sorted the message into kinds, the longer of which broke the recap case (8 of 15, against 15 of 15). Keep this block short.
